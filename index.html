@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Substrack: know which perks to claim, use and cancel</title>
+<meta name="description" content="An iPhone app for people with Lenny's Product Pass. It keeps every perk in one ledger and puts the next decision on top.">
+<!-- Draft: keep out of search until the name and launch are settled. -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#dcdad5">
+<link rel="icon" href="img/icon.png">
+<link rel="preload" href="fonts/Newsreader.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#ledger">Skip to the ledger</a>
+
+<header class="top">
+  <span class="name">Substrack</span>
+  <nav aria-label="Page">
+    <a href="#use">How it works</a>
+    <a href="#faq">Questions</a>
+    <button type="button" class="btn" id="sound" aria-pressed="false">Sounds: off</button>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="promise">
+    <div class="pitch">
+      <h1 id="promise">Know which perks to claim, which to use, and which to cancel before they charge you.</h1>
+      <p class="lede">Substrack is an iPhone app for people with Lenny's Product Pass. It keeps every perk in one ledger and puts the next decision on top.</p>
+      <p class="small">An independent side project. Not on the App Store yet, but you can try it here.</p>
+    </div>
+
+    <div class="desk">
+      <div class="pile" id="pile" role="group" aria-label="Memo notes, a working sample">
+        <article class="note">
+          <p class="caps">Memo · 1 of 3 to decide</p>
+          <h2><span class="sticker" aria-hidden="true">H</span><span>Halfmoon renews in <mark>12 days</mark></span></h2>
+          <p>It charges you on the day it renews. Cancel a week before if you won't keep it.</p>
+        </article>
+      </div>
+      <div class="under">
+        <p class="hint" id="hint">Flick the note, or tap Review to decide.</p>
+        <button type="button" class="btn" id="next">Next note</button>
+      </div>
+      <p class="said" id="said" role="status"></p>
+      <p class="heard" id="heard" role="status"></p>
+    </div>
+  </section>
+
+  <div class="stack">
+    <span class="anchor" id="ledger"></span>
+    <section class="sheet holes" aria-labelledby="h-ledger">
+      <div class="cols">
+        <div class="side">
+          <h2 id="h-ledger">Every perk, on one page</h2>
+          <p>Four short tables: what needs a decision, what you haven't claimed, what you have, and what's over. Decide on a note above and its row moves here.</p>
+          <p>Tap any perk to change it, or claim one that's waiting.</p>
+          <div class="sum" id="sum"></div>
+          <p class="small">These tools and prices are made up. Nothing you do here is saved.</p>
+        </div>
+        <div class="tables" id="tables"><noscript>The sample ledger needs JavaScript.</noscript></div>
+      </div>
+    </section>
+
+    <span class="anchor" id="use"></span>
+    <section class="sheet holes" aria-labelledby="h-use">
+      <h2 id="h-use">How you use it</h2>
+      <ol class="steps">
+        <li>
+          <img src="img/app-edit.webp" width="840" height="1187" loading="lazy" alt="The app's edit screen for a sample perk, with its value, status, key date, priority and a note.">
+          <h3><span>1</span> Write it down</h3>
+          <p>Add a perk when you claim it: what it's worth, when it renews or ends, and why you wanted it.</p>
+        </li>
+        <li>
+          <img src="img/app-due.webp" width="840" height="1187" loading="lazy" alt="A memo titled 2 clocks ticking, with bars showing Halfmoon at 12 days and Paperkite at 26 days.">
+          <h3><span>2</span> See what's next</h3>
+          <p>Open the app now and then. The nearest dates sit on top as notes, and you flick through them.</p>
+        </li>
+        <li>
+          <img src="img/app-tables.webp" width="840" height="1187" loading="lazy" alt="The app's ledger, with the Claimed table sliding over the Unclaimed table.">
+          <h3><span>3</span> Decide, then get on with it</h3>
+          <p>Keep it, use it or cancel it on the tool's own site. Update the ledger and that note is gone.</p>
+        </li>
+      </ol>
+      <p class="small">Screens from the app, filled with made-up perks.</p>
+    </section>
+
+    <span class="anchor" id="first"></span>
+    <section class="sheet legal" aria-labelledby="h-first">
+      <div class="ruled">
+        <h2 id="h-first">Try this first</h2>
+        <p>Find the perk with the nearest date and ask one blunt question: <mark>did I use this in the last 30 days?</mark></p>
+        <p>If yes, keep it and put it to work. If no, cancel it a week before it renews, while it's still free.</p>
+        <button type="button" class="btn primary" id="nearest">Review the nearest one</button>
+      </div>
+    </section>
+
+    <span class="anchor" id="why"></span>
+    <section class="sheet holes" aria-labelledby="h-why">
+      <h2 id="h-why">Why it looks like paper</h2>
+      <div class="why">
+        <div>
+          <p class="big">Subscriptions are easy to forget because each one lives somewhere else. A printed report puts them all in one place, and you can get to the end of it.</p>
+        </div>
+        <dl>
+          <dt>Ink does the work</dt>
+          <dd>Black text, thin rules, and numbers that line up. Color only marks a table or a status.</dd>
+          <dt>Notes are for decisions</dt>
+          <dd>The ledger is where facts live. Only what needs you gets written on a note and taped on top.</dd>
+          <dt>It sounds and feels like paper</dt>
+          <dd>
+            Flicks, page turns and dots each have a short, quiet sound, and the phone gives a small tick under your finger. Sounds can be switched off.
+            <span class="listen">
+              <button type="button" class="btn" data-cue="soft">Flick a note</button>
+              <button type="button" class="btn" data-cue="sweep">Turn a page</button>
+              <button type="button" class="btn" data-cue="snap">Run the dots</button>
+            </span>
+          </dd>
+        </dl>
+      </div>
+    </section>
+
+    <span class="anchor" id="goal"></span>
+    <section class="sheet goal" aria-labelledby="h-goal">
+      <h2 id="h-goal">The goal is a few tools you really use.</h2>
+      <p>A pass full of software feels like something to finish. It isn't. Pick the ones that fix a real problem this month, and let the rest go without guilt.</p>
+    </section>
+
+    <span class="anchor" id="faq"></span>
+    <section class="sheet holes last" aria-labelledby="h-faq">
+      <div class="cols faq">
+        <h2 id="h-faq">Questions</h2>
+        <div>
+          <details open><summary>Can I download it?</summary><p>Not yet. It isn't on the App Store.</p></details>
+          <details><summary>Who is it for?</summary><p>People with Lenny's Product Pass who have lost track of what they claimed, what's left, and what's about to renew.</p></details>
+          <details><summary>Is it made by Lenny's Newsletter?</summary><p>No. It's an independent side project with no connection to Lenny's Newsletter or the tools in the pass.</p></details>
+          <details><summary>Does it claim or cancel perks for me?</summary><p>No. It shows you what needs a decision. You claim or cancel on the tool's own site, then update the ledger.</p></details>
+          <details><summary>Will it remind me before a charge?</summary><p>Not today. There are no notifications, so you see what's due when you open the app.</p></details>
+          <details><summary>Where is my data?</summary><p>On your phone. There's no account and no server. Deleting the app deletes the ledger, so export a CSV first if you want a copy.</p></details>
+          <details><summary>Does it use AI?</summary><p>Not inside the app. Dates and totals are worked out from your ledger, and the notes about tools are fixed text.</p></details>
+          <details><summary>What does it run on?</summary><p>An iPhone with iOS 18 or later.</p></details>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <p class="name">Substrack</p>
+  <p>Made in Singapore by <a href="https://bady.co">bady.co</a></p>
+  <p>Not affiliated with Lenny's Newsletter.</p>
+</footer>
+
+<dialog id="review" aria-labelledby="r-name">
+  <form method="dialog" id="r-form">
+    <p class="small" id="r-meta"></p>
+    <div class="r-head">
+      <h2><span class="sticker" id="r-sticker" aria-hidden="true"></span><span id="r-name"></span></h2>
+      <button type="button" class="btn" id="r-close">Close</button>
+    </div>
+    <div class="r-row">
+      <label>Status <select id="r-status"></select></label>
+      <label><span id="r-datelabel">Key date</span> <input type="date" id="r-date"></label>
+    </div>
+    <p class="r-note"><span class="caps">Note</span><span id="r-note"></span></p>
+    <div class="r-foot">
+      <button type="submit" class="btn primary">Save</button>
+      <span class="small">A sample. Nothing is saved.</span>
+    </div>
+  </form>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
