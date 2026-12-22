@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Substrack: know which perks to claim, use and cancel</title>
-<meta name="description" content="An iPhone app for people with Lenny's Product Pass. It keeps every perk in one ledger and puts the next decision on top.">
-<!-- Draft: keep out of search until the name and launch are settled. -->
+<title>Substrack: your free year has an end date</title>
+<meta name="description" content="An iPhone app that shows which Product Pass perks to use, and which to cancel before they bill you.">
+<!-- Keep out of search until the name and launch are settled. -->
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#dcdad5">
 <link rel="icon" href="img/icon.png">
@@ -13,165 +13,177 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<a class="skip" href="#ledger">Skip to the ledger</a>
-
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="halfmoon" viewBox="0 0 24 24"><path fill="#f3e7c4" d="M14.2 4.1a8.1 8.1 0 1 0 5.7 11.2A7.2 7.2 0 0 1 14.2 4.1z"/></symbol>
+  <symbol id="paperkite" viewBox="0 0 24 24"><path fill="#fff" d="M12.6 3.4 6 9.8l5 10.8z"/><path fill="#ffd9c4" d="M12.6 3.4 19 10.6l-8 10z"/></symbol>
+  <symbol id="tidewell" viewBox="0 0 24 24"><path fill="none" stroke="#e7f3ef" stroke-width="2.7" stroke-linecap="round" d="M4.6 9.2c2.5-2.6 4.9-2.6 7.4 0s4.9 2.6 7.4 0M4.6 15.4c2.5-2.6 4.9-2.6 7.4 0s4.9 2.6 7.4 0"/></symbol>
+  <symbol id="marlow" viewBox="0 0 24 24"><path fill="none" stroke="#26211a" stroke-width="3.3" stroke-linecap="round" d="M5 17.6v-5.2a3.5 3.5 0 0 1 7 0v5.2M12 12.4a3.5 3.5 0 0 1 7 0v5.2"/></symbol>
+  <symbol id="quillpost" viewBox="0 0 24 24"><path fill="#fbe6ea" d="M19.6 3.9C12.3 3.6 7.2 7.5 7 14.6l-2.4 5.2 1.7.8 2.3-4.7c6.5.3 10.4-4.3 11-12z"/><path fill="none" stroke="#a93f63" stroke-width="1.3" stroke-linecap="round" d="M8.8 15.2 15.6 8"/></symbol>
+</defs></svg>
 <header class="top">
-  <span class="name">Substrack</span>
-  <nav aria-label="Page">
-    <a href="#use">How it works</a>
-    <a href="#faq">Questions</a>
-    <button type="button" class="btn" id="sound" aria-pressed="false">Sounds: off</button>
-  </nav>
+  <span class="name"><img src="img/icon.png" alt="" width="34" height="34">Substrack</span>
+  <span class="get" data-get>iPhone beta coming soon</span>
 </header>
 
 <main>
-  <section class="hero" aria-labelledby="promise">
+  <section class="hero">
     <div class="pitch">
-      <h1 id="promise">Know which perks to claim, which to use, and which to cancel before they charge you.</h1>
-      <p class="lede">Substrack is an iPhone app for people with Lenny's Product Pass. It keeps every perk in one ledger and puts the next decision on top.</p>
-      <p class="small">An independent side project. Not on the App Store yet, but you can try it here.</p>
+      <h1>Your free year has an end date.</h1>
+      <p class="lede">Substrack is an iPhone app that shows which perks in Lenny's Product Pass to use, and which to cancel before they bill you.</p>
+      <span class="get big" data-get>iPhone beta coming soon</span>
     </div>
 
     <div class="desk">
-      <div class="pile" id="pile" role="group" aria-label="Memo notes, a working sample">
-        <article class="note">
-          <p class="caps">Memo · 1 of 3 to decide</p>
-          <h2><span class="sticker" aria-hidden="true">H</span><span>Halfmoon renews in <mark>12 days</mark></span></h2>
-          <p>It charges you on the day it renews. Cancel a week before if you won't keep it.</p>
-        </article>
+      <div class="slip" id="slip">
+        <p class="band"><span>Free this year</span><span>Renews</span><span>Then</span></p>
+        <ul>
+          <li><button type="button" class="row" aria-pressed="false" data-cost="240"><i class="logo" data-logo="halfmoon" style="background:#2d3157" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#halfmoon"/></svg></i><b>Halfmoon<svg class="pen" aria-hidden="true"><path/></svg></b><span data-in="7">soon</span><em>$240</em></button></li>
+          <li><button type="button" class="row" aria-pressed="false" data-cost="180"><i class="logo" data-logo="paperkite" style="background:#ee6a3c" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#paperkite"/></svg></i><b>Paperkite<svg class="pen" aria-hidden="true"><path/></svg></b><span data-in="21">soon</span><em>$180</em></button></li>
+          <li><button type="button" class="row" aria-pressed="false" data-cost="144"><i class="logo" data-logo="tidewell" style="background:#1f7a86" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#tidewell"/></svg></i><b>Tidewell<svg class="pen" aria-hidden="true"><path/></svg></b><span data-in="46">soon</span><em>$144</em></button></li>
+          <li><button type="button" class="row" aria-pressed="false" data-cost="300"><i class="logo" data-logo="marlow" style="background:#d8ae35" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#marlow"/></svg></i><b>Marlow<svg class="pen" aria-hidden="true"><path/></svg></b><span data-in="74">soon</span><em>$300</em></button></li>
+          <li><button type="button" class="row" aria-pressed="false" data-cost="96"><i class="logo" data-logo="quillpost" style="background:#a93f63" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#quillpost"/></svg></i><b>Quillpost<svg class="pen" aria-hidden="true"><path/></svg></b><span data-in="88">soon</span><em>$96</em></button></li>
+        </ul>
+        <div class="sum"><p>Next year's bill<small id="kept">If you forget all five</small></p><output id="total">$960</output></div>
       </div>
-      <div class="under">
-        <p class="hint" id="hint">Flick the note, or tap Review to decide.</p>
-        <button type="button" class="btn" id="next">Next note</button>
-      </div>
-      <p class="said" id="said" role="status"></p>
-      <p class="heard" id="heard" role="status"></p>
+      <p class="small under">Cross out the ones you don't use. All five are made up.</p>
     </div>
   </section>
 
   <div class="stack">
-    <span class="anchor" id="ledger"></span>
-    <section class="sheet holes" aria-labelledby="h-ledger">
-      <div class="cols">
-        <div class="side">
-          <h2 id="h-ledger">Every perk, on one page</h2>
-          <p>Four short tables: what needs a decision, what you haven't claimed, what you have, and what's over. Decide on a note above and its row moves here.</p>
-          <p>Tap any perk to change it, or claim one that's waiting.</p>
-          <div class="sum" id="sum"></div>
-          <p class="small">These tools and prices are made up. Nothing you do here is saved.</p>
+    <div class="anchor"></div>
+    <section class="leaf">
+      <div class="paper"><i></i></div>
+      <div class="in">
+        <div class="obj">
+          <div class="pile" id="pile" role="group" aria-label="A pile of notes">
+            <article class="note" style="--tint:#f6efda">
+              <img class="tape" src="img/tape-teal.webp" alt="" style="right:28px;rotate:5deg" draggable="false">
+              <p class="kick">Most urgent · 1 of 3</p>
+              <h3><canvas class="tone" data-tone="halfmoon" width="1" height="1" aria-hidden="true"></canvas><span>Halfmoon renews in <mark>7 days</mark></span></h3>
+              <p>It charges you on <span data-in="7" data-long>the day</span>. Cancel before then if you won't keep it.</p>
+            </article>
+            <article class="note" style="--tint:#e6eef2">
+              <img class="tape" src="img/tape-yellow.webp" alt="" style="right:52px;rotate:-3deg" draggable="false">
+              <p class="kick">Most urgent · 2 of 3</p>
+              <h3><canvas class="tone" data-tone="paperkite" width="1" height="1" aria-hidden="true"></canvas><span>Paperkite renews in <mark>21 days</mark></span></h3>
+              <p>Free until <span data-in="21" data-long>then</span>. $180 after that.</p>
+            </article>
+            <article class="note" style="--tint:#f6e6e2">
+              <img class="tape" src="img/tape-green.webp" alt="" style="right:22px;rotate:4deg" draggable="false">
+              <p class="kick">Most urgent · 3 of 3</p>
+              <h3><canvas class="tone" data-tone="tidewell" width="1" height="1" aria-hidden="true"></canvas><span>Tidewell renews in <mark>46 days</mark></span></h3>
+              <p>There's time. Use it this week and see if you miss it the next.</p>
+            </article>
+            <article class="note" style="--tint:#fcfaf4">
+              <img class="tape" src="img/tape-blue.webp" alt="" style="right:44px;rotate:-4deg" draggable="false">
+              <p class="kick">That's the urgent part</p>
+              <h3><span>Nothing else needs you today.</span></h3>
+              <p>The rest can wait in the ledger.</p>
+            </article>
+          </div>
+          <button type="button" class="btn" id="next" hidden>Next note</button>
         </div>
-        <div class="tables" id="tables"><noscript>The sample ledger needs JavaScript.</noscript></div>
+        <div class="say">
+          <h2>The next one to end is always on top.</h2>
+          <p>Substrack reads the dates and leaves you a note for the three that can't wait. Flick one aside when you've dealt with it.</p>
+        </div>
       </div>
     </section>
 
-    <span class="anchor" id="use"></span>
-    <section class="sheet holes" aria-labelledby="h-use">
-      <h2 id="h-use">How you use it</h2>
-      <ol class="steps">
-        <li>
-          <img src="img/app-edit.webp" width="840" height="1187" loading="lazy" alt="The app's edit screen for a sample perk, with its value, status, key date, priority and a note.">
-          <h3><span>1</span> Write it down</h3>
-          <p>Add a perk when you claim it: what it's worth, when it renews or ends, and why you wanted it.</p>
-        </li>
-        <li>
-          <img src="img/app-due.webp" width="840" height="1187" loading="lazy" alt="A memo titled 2 clocks ticking, with bars showing Halfmoon at 12 days and Paperkite at 26 days.">
-          <h3><span>2</span> See what's next</h3>
-          <p>Open the app now and then. The nearest dates sit on top as notes, and you flick through them.</p>
-        </li>
-        <li>
-          <img src="img/app-tables.webp" width="840" height="1187" loading="lazy" alt="The app's ledger, with the Claimed table sliding over the Unclaimed table.">
-          <h3><span>3</span> Decide, then get on with it</h3>
-          <p>Keep it, use it or cancel it on the tool's own site. Update the ledger and that note is gone.</p>
-        </li>
-      </ol>
-      <p class="small">Screens from the app, filled with made-up perks.</p>
-    </section>
-
-    <span class="anchor" id="first"></span>
-    <section class="sheet legal" aria-labelledby="h-first">
-      <div class="ruled">
-        <h2 id="h-first">Try this first</h2>
-        <p>Find the perk with the nearest date and ask one blunt question: <mark>did I use this in the last 30 days?</mark></p>
-        <p>If yes, keep it and put it to work. If no, cancel it a week before it renews, while it's still free.</p>
-        <button type="button" class="btn primary" id="nearest">Review the nearest one</button>
+    <div class="anchor"></div>
+    <section class="leaf">
+      <div class="paper"><i></i></div>
+      <div class="in flip">
+        <div class="obj sums" id="sums">
+          <p class="kick">Summary</p>
+          <button type="button" class="big" id="stampit" aria-label="$18,420 in all. Stamp today's date"><span id="grand">$18,420</span></button>
+          <p class="cap">Total retail value · $11,240 still unclaimed</p>
+          <div class="bar" aria-hidden="true"><i style="flex:61;background:var(--lil)"></i><i style="flex:29;background:var(--sag)"></i><i style="flex:8;background:var(--sky)"></i><i style="flex:2;background:var(--red)"></i></div>
+          <table class="t">
+            <thead><tr><th scope="col">Bucket</th><th scope="col">Perks</th><th scope="col">Share</th><th scope="col">USD</th></tr></thead>
+            <tbody><tr><th scope="row"><i style="background:var(--lil)"></i>Unclaimed</th><td>14</td><td>61%</td><td>11,240</td></tr><tr><th scope="row"><i style="background:var(--sag)"></i>Claimed</th><td>11</td><td>29%</td><td>5,320</td></tr><tr><th scope="row"><i style="background:var(--sky)"></i>Used in year 1</th><td>4</td><td>8%</td><td>1,480</td></tr><tr><th scope="row"><i style="background:var(--red)"></i>Expired</th><td>2</td><td>2%</td><td>380</td></tr></tbody>
+            <tfoot><tr><th scope="row">Total</th><td>31</td><td>100%</td><td>18,420</td></tr></tfoot>
+          </table>
+          <canvas id="print" aria-hidden="true"></canvas>
+          <div class="stamper" id="stamper" aria-hidden="true"><u class="shade"></u><u class="neck"></u><u class="lid"></u><u class="face"><b id="dd">23</b><b id="mm">DEC</b><b id="yy">2026</b></u><u class="knob"></u></div>
+        </div>
+        <div class="say">
+          <h2>Find the good ones you never claimed.</h2>
+          <p>Everything in the pass, counted on one sheet: what you use, what you forgot and what it was all worth.</p>
+        </div>
       </div>
     </section>
 
-    <span class="anchor" id="why"></span>
-    <section class="sheet holes" aria-labelledby="h-why">
-      <h2 id="h-why">Why it looks like paper</h2>
-      <div class="why">
-        <div>
-          <p class="big">Subscriptions are easy to forget because each one lives somewhere else. A printed report puts them all in one place, and you can get to the end of it.</p>
+    <div class="anchor"></div>
+    <section class="leaf night">
+      <div class="paper"><i></i></div>
+      <div class="in">
+        <div class="obj">
+          <table class="t led" id="led">
+            <caption><span>Decide soon</span><span>5 · $960</span></caption>
+            <thead><tr><th scope="col">Perk</th><th scope="col">Status</th><th scope="col">Date</th><th scope="col">Days</th><th scope="col">USD</th></tr></thead>
+            <tbody><tr><th scope="row"><i class="logo" data-logo="halfmoon" style="background:#2d3157" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#halfmoon"/></svg></i><span><b>Halfmoon</b><small>Renews · High priority</small></span></th><td><span class="tag">Active</span></td><td data-in="7">soon</td><td class=hot>7</td><td>240</td></tr><tr><th scope="row"><i class="logo" data-logo="paperkite" style="background:#ee6a3c" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#paperkite"/></svg></i><span><b>Paperkite</b><small>Renews · Low priority</small></span></th><td><span class="tag flips">Active</span></td><td data-in="21">soon</td><td class=hot>21</td><td>180</td></tr><tr><th scope="row"><i class="logo" data-logo="tidewell" style="background:#1f7a86" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#tidewell"/></svg></i><span><b>Tidewell</b><small>Renews · High priority</small></span></th><td><span class="tag">Active</span></td><td data-in="46">soon</td><td>46</td><td>144</td></tr><tr><th scope="row"><i class="logo" data-logo="marlow" style="background:#d8ae35" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#marlow"/></svg></i><span><b>Marlow</b><small>Renews · Medium priority</small></span></th><td><span class="tag">Active</span></td><td data-in="74">soon</td><td>74</td><td>300</td></tr><tr><th scope="row"><i class="logo" data-logo="quillpost" style="background:#a93f63" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#quillpost"/></svg></i><span><b>Quillpost</b><small>Renews · Low priority</small></span></th><td><span class="tag">Active</span></td><td data-in="88">soon</td><td>88</td><td>96</td></tr></tbody>
+          </table>
         </div>
-        <dl>
-          <dt>Ink does the work</dt>
-          <dd>Black text, thin rules, and numbers that line up. Color only marks a table or a status.</dd>
-          <dt>Notes are for decisions</dt>
-          <dd>The ledger is where facts live. Only what needs you gets written on a note and taped on top.</dd>
-          <dt>It sounds and feels like paper</dt>
-          <dd>
-            Flicks, page turns and dots each have a short, quiet sound, and the phone gives a small tick under your finger. Sounds can be switched off.
-            <span class="listen">
-              <button type="button" class="btn" data-cue="soft">Flick a note</button>
-              <button type="button" class="btn" data-cue="sweep">Turn a page</button>
-              <button type="button" class="btn" data-cue="snap">Run the dots</button>
-            </span>
-          </dd>
-        </dl>
+        <div class="say">
+          <h2>Cancel while it's still free.</h2>
+          <p>Ask for a reminder seven days before a bill, and another on the day. On dark paper, if that's when you do your admin.</p>
+        </div>
       </div>
     </section>
 
-    <span class="anchor" id="goal"></span>
-    <section class="sheet goal" aria-labelledby="h-goal">
-      <h2 id="h-goal">The goal is a few tools you really use.</h2>
-      <p>A pass full of software feels like something to finish. It isn't. Pick the ones that fix a real problem this month, and let the rest go without guilt.</p>
-    </section>
-
-    <span class="anchor" id="faq"></span>
-    <section class="sheet holes last" aria-labelledby="h-faq">
-      <div class="cols faq">
-        <h2 id="h-faq">Questions</h2>
-        <div>
-          <details open><summary>Can I download it?</summary><p>Not yet. It isn't on the App Store.</p></details>
-          <details><summary>Who is it for?</summary><p>People with Lenny's Product Pass who have lost track of what they claimed, what's left, and what's about to renew.</p></details>
-          <details><summary>Is it made by Lenny's Newsletter?</summary><p>No. It's an independent side project with no connection to Lenny's Newsletter or the tools in the pass.</p></details>
-          <details><summary>Does it claim or cancel perks for me?</summary><p>No. It shows you what needs a decision. You claim or cancel on the tool's own site, then update the ledger.</p></details>
-          <details><summary>Will it remind me before a charge?</summary><p>Not today. There are no notifications, so you see what's due when you open the app.</p></details>
-          <details><summary>Where is my data?</summary><p>On your phone. There's no account and no server. Deleting the app deletes the ledger, so export a CSV first if you want a copy.</p></details>
-          <details><summary>Does it use AI?</summary><p>Not inside the app. Dates and totals are worked out from your ledger, and the notes about tools are fixed text.</p></details>
-          <details><summary>What does it run on?</summary><p>An iPhone with iOS 18 or later.</p></details>
-        </div>
+    <div class="anchor"></div>
+    <section class="leaf last">
+      <div class="paper"><i></i></div>
+      <div class="in qa">
+    <div>
+      <h2>Questions</h2>
+      <details><summary>Who is it for?</summary><p>People with Lenny's Product Pass who have lost track of what they claimed and what's about to bill them.</p></details>
+      <details><summary>What does it cost?</summary><p>The beta will be free. Nothing after that has been decided.</p></details>
+      <details><summary>Will it remind me?</summary><p>Yes, seven days before a date and again on the day. Reminders are off until you turn them on.</p></details>
+      <details><summary>Where does my data go?</summary><p>Nowhere. It stays on your phone, with no account and no server. If you delete the app, the ledger goes with it, so export a copy first.</p></details>
+      <details><summary>Is it made by Lenny's Newsletter?</summary><p>No. It's an independent side project, with no connection to Lenny's Newsletter or the tools in the pass.</p></details>
+    </div>
+    <div class="new">
+      <h2>What's new</h2>
+      <!-- Same words as docs/CHANGELOG.md and the app's Settings card. Change all three together. -->
+      <details open><summary><b>0.2</b> <span>December 2026</span></summary>
+        <ul>
+          <li>A Home Screen widget that counts the days, in three sizes</li>
+          <li>Up to seven short memos every Friday, with one-tap answers</li>
+          <li>A memory test, and a time card of what you've used</li>
+          <li>Closing with unsaved edits asks you first</li>
+          <li>Dates say what happens: renews, access ends, claim by</li>
+          <li>Amounts get their commas as you type</li>
+        </ul>
+      </details>
+      <details><summary><b>0.1</b> <span>December 2026</span></summary>
+        <ul>
+          <li>Every perk and its date on one page</li>
+          <li>The most urgent ones as notes on top</li>
+          <li>Pull down to check the dates and stamp the page</li>
+          <li>Reminders, a week before and on the day</li>
+          <li>Dark paper, two styles and five text sizes</li>
+          <li>Totals in SGD or USD, and export to a spreadsheet</li>
+          <li>Paper sounds, and a tick for every touch</li>
+        </ul>
+      </details>
+    </div>
       </div>
     </section>
   </div>
+
+  <section class="end">
+    <h2>Seven days is plenty, if you know.</h2>
+    <span class="get big" data-get>iPhone beta coming soon</span>
+    <p class="small">Needs an iPhone with iOS 18 or later.<br>We kept a few things quiet. You'll find them.</p>
+  </section>
 </main>
 
 <footer>
-  <p class="name">Substrack</p>
   <p>Made in Singapore by <a href="https://bady.co">bady.co</a></p>
   <p>Not affiliated with Lenny's Newsletter.</p>
 </footer>
-
-<dialog id="review" aria-labelledby="r-name">
-  <form method="dialog" id="r-form">
-    <p class="small" id="r-meta"></p>
-    <div class="r-head">
-      <h2><span class="sticker" id="r-sticker" aria-hidden="true"></span><span id="r-name"></span></h2>
-      <button type="button" class="btn" id="r-close">Close</button>
-    </div>
-    <div class="r-row">
-      <label>Status <select id="r-status"></select></label>
-      <label><span id="r-datelabel">Key date</span> <input type="date" id="r-date"></label>
-    </div>
-    <p class="r-note"><span class="caps">Note</span><span id="r-note"></span></p>
-    <div class="r-foot">
-      <button type="submit" class="btn primary">Save</button>
-      <span class="small">A sample. Nothing is saved.</span>
-    </div>
-  </form>
-</dialog>
-
 <script src="app.js"></script>
 </body>
 </html>
